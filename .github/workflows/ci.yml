@@ -1,0 +1,30 @@
+name: Python and Node Testing
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python Test
+        run: |
+          pip install pytest flake8
+          flake8 app.py
+          pytest
+
+      - name: Node Test
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install
+      - run: npm run lint
+      - run: npm test

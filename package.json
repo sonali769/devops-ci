@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "lint": "node --check app.js",
+    "test": "node --test"
+  }
+}
